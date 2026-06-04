@@ -86,3 +86,101 @@ perf.to_csv(
 )
 
 print("Performance cleaned")
+
+fund = pd.read_csv("data/raw/01_fund_master.csv")
+
+fund.drop_duplicates(inplace=True)
+
+fund["launch_date"] = pd.to_datetime(
+    fund["launch_date"],
+    errors="coerce"
+)
+
+fund.to_csv(
+    "data/processed/01_fund_master.csv",
+    index=False
+)
+
+print("Fund Master cleaned")
+
+
+aum = pd.read_csv("data/raw/03_aum_by_fund_house.csv")
+
+aum["date"] = pd.to_datetime(
+    aum["date"],
+    errors="coerce"
+)
+
+aum.drop_duplicates(inplace=True)
+
+aum.to_csv(
+    "data/processed/03_aum_by_fund_house.csv",
+    index=False
+)
+
+print("AUM cleaned")
+
+sip = pd.read_csv("data/raw/04_monthly_sip_inflows.csv")
+
+sip.drop_duplicates(inplace=True)
+
+sip.to_csv(
+    "data/processed/04_monthly_sip_inflows.csv",
+    index=False
+)
+
+print("SIP cleaned")
+
+category = pd.read_csv("data/raw/05_category_inflows.csv")
+
+category.drop_duplicates(inplace=True)
+
+category.to_csv(
+    "data/processed/05_category_inflows.csv",
+    index=False
+)
+
+print("Category inflows cleaned")
+
+folio = pd.read_csv("data/raw/06_industry_folio_count.csv")
+
+folio.drop_duplicates(inplace=True)
+
+folio.to_csv(
+    "data/processed/06_industry_folio_count.csv",
+    index=False
+)
+
+print("Folio count cleaned")
+
+portfolio = pd.read_csv(
+    "data/raw/09_portfolio_holdings.csv"
+)
+
+portfolio.drop_duplicates(inplace=True)
+
+portfolio.to_csv(
+    "data/processed/09_portfolio_holdings.csv",
+    index=False
+)
+
+print("Portfolio cleaned")
+
+benchmark = pd.read_csv(
+    "data/raw/10_benchmark_indices.csv"
+)
+
+benchmark["date"] = pd.to_datetime(
+    benchmark["date"],
+    errors="coerce"
+)
+
+benchmark.drop_duplicates(inplace=True)
+
+benchmark.to_csv(
+    "data/processed/10_benchmark_indices.csv",
+    index=False
+)
+
+print("Benchmark cleaned")
+
