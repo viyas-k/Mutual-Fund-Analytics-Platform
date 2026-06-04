@@ -1,24 +1,24 @@
 import requests
 import pandas as pd
 
-url = "https://api.mfapi.in/mf/125497"
+schemes = {
+    "sbi_bluechip": 119551,
+    "icici_bluechip": 120503,
+    "nippon_largecap": 118632,
+    "axis_bluechip": 119092,
+    "kotak_bluechip": 120841
+}
 
-response = requests.get(url)
+for name, code in schemes.items():
 
-if response.status_code == 200:
+    url = f"https://api.mfapi.in/mf/{code}"
+
+    response = requests.get(url)
+
     data = response.json()
 
-    nav_df = pd.DataFrame(data["data"])
+    df = pd.DataFrame(data["data"])
 
-    nav_df.to_csv(
-        "data/raw/hdfc_top100_nav.csv",
-        index=False
-    )
+    df.to_csv(f"data/raw/{name}_nav.csv", index=False)
 
-    print("CSV saved successfully!")
-    print("Rows:", nav_df.shape[0])
-    print("Columns:", nav_df.shape[1])
-    print(nav_df.head())
-
-else:
-    print("API Request Failed")
+    print(f"Saved {name}_nav.csv")

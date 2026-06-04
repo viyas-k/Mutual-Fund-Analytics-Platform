@@ -1,0 +1,9 @@
+Day 1 Data Ingestion Summary
+
+Successfully loaded all CSV datasets.
+
+Observations:
+- fund_master contains 40 AMFI schemes.
+- nav_history contains NAV history records.
+- investor_transactions is the largest dataset.
+- No file loading errors encountered.

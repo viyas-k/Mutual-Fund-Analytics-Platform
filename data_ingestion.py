@@ -1,12 +1,25 @@
+from pathlib import Path
 import pandas as pd
 
-df = pd.read_csv("data/raw/hdfc_top100_nav.csv")
+raw_folder = Path("data/raw")
 
-print("Shape:")
-print(df.shape)
+for file in raw_folder.glob("*.csv"):
+    print("\n" + "=" * 60)
+    print("FILE:", file.name)
 
-print("\nData Types:")
-print(df.dtypes)
+    try:
+        df = pd.read_csv(file)
 
-print("\nFirst 5 Rows:")
-print(df.head())
+        print("Shape:", df.shape)
+
+        print("\nColumns:")
+        print(df.columns.tolist())
+
+        print("\nData Types:")
+        print(df.dtypes)
+
+        print("\nFirst 5 Rows:")
+        print(df.head())
+
+    except Exception as e:
+        print("Error reading file:", e)
