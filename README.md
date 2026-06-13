@@ -1,31 +1,45 @@
-# Data Analyst Internship
+# Mutual Fund Analytics Platform
 
-## Day 1 Progress
+## Project Overview
 
-### Completed
-- Project folder structure created
-- Virtual environment configured
-- Required libraries installed
-- requirements.txt generated
-- Git installed and configured
+Built an end-to-end mutual fund analytics platform using Python, SQL, and Power BI.
 
-### Deliverables
-- data_ingestion.py
-- live_nav_fetch.py
-- requirements.txt
-- README.md
+## Features
 
-### Status
-Waiting for the 10 CSV datasets mentioned in the task description.
+- ETL Pipeline
+- Exploratory Data Analysis
+- Fund Performance Analytics
+- Risk Metrics (Sharpe, Sortino, VaR, CVaR)
+- Investor Analytics
+- Power BI Dashboard
 
-### Environment
-- Python 3.11
+## Data Sources
+
+- Fund Master
+- NAV History
+- AUM Data
+- SIP Data
+- Investor Transactions
+- Portfolio Holdings
+
+## Tech Stack
+
+- Python
 - Pandas
 - NumPy
 - Matplotlib
-- Seaborn
-- Plotly
-- SQLAlchemy
-- Requests
-- SciPy
-- Jupyter
+- SQLite
+- Power BI
+
+## How to Run
+
+1. Clone repository
+2. Install requirements
+3. Run notebooks
+4. Open Power BI dashboard
+
+## Dashboard
+
+Open:
+
+reports/bluestock_mf_dashboard.pbix
